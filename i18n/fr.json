@@ -1,0 +1,14 @@
+{
+  "bar.waiting": "Premier relevé en cours…",
+  "bar.tooltip": "CPU %1 % · RAM %2 % · Charge %3",
+  "panel.waiting": "Premier relevé en cours…",
+  "panel.cpu": "Processeur",
+  "panel.memory": "Mémoire",
+  "panel.swap": "Swap",
+  "panel.load": "Charge moyenne",
+  "panel.processes": "Processus les plus actifs",
+  "panel.core": "Cœur %1",
+  "panel.noProcesses": "Aucune donnée de processus",
+  "panel.usedOf": "%1 sur %2",
+  "panel.ofTotal": "sur %1"
+}

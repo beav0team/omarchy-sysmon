@@ -1,0 +1,14 @@
+{
+  "bar.waiting": "Collecting the first sample…",
+  "bar.tooltip": "CPU %1% · RAM %2% · Load %3",
+  "panel.waiting": "Collecting the first sample…",
+  "panel.cpu": "CPU",
+  "panel.memory": "Memory",
+  "panel.swap": "Swap",
+  "panel.load": "Load average",
+  "panel.processes": "Top processes",
+  "panel.core": "Core %1",
+  "panel.noProcesses": "No process data",
+  "panel.usedOf": "%1 of %2",
+  "panel.ofTotal": "of %1"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "yassine.sysmon",
+  "name": "System monitor",
+  "version": "1.0.0",
+  "author": "Yassine",
+  "license": "MIT",
+  "description": "Live CPU and memory readout for the Omarchy bar, with a popup for per-core load, swap and the busiest processes.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "SysMonBar.qml"
+  },
+  "barWidget": {
+    "displayName": "System monitor",
+    "description": "CPU and memory use in the bar; per-core load, swap and top processes in the popup.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 2,
+      "showLabel": true,
+      "showRam": true,
+      "warnThreshold": 90
+    },
+    "schema": [
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "defaultValue": 2
+      },
+      {
+        "key": "showLabel",
+        "type": "boolean",
+        "label": "Show percentages on the bar",
+        "defaultValue": true
+      },
+      {
+        "key": "showRam",
+        "type": "boolean",
+        "label": "Include memory in the bar label",
+        "defaultValue": true
+      },
+      {
+        "key": "warnThreshold",
+        "type": "integer",
+        "label": "Turn urgent at (%)",
+        "min": 50,
+        "max": 100,
+        "step": 5,
+        "defaultValue": 90
+      }
+    ]
+  }
+}
