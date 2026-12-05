@@ -58,9 +58,20 @@ BarWidget {
   readonly property string cpuGlyph: String.fromCodePoint(0xF2DB)
   readonly property string ramGlyph: String.fromCodePoint(0xF035B)
 
+  // Omarchy 4.5 / 4.6+ can put the bar on any edge. A vertical bar is only
+  // `root.barSize` (28 px) wide, so the icon-plus-label row does not fit:
+  // stack the glyph over the percentages instead, one line each. The widget
+  // never grows sideways, so the default centered `root.fixedEdge` stays
+  // correct in both orientations and the readout does not jump when a section
+  // places it against an edge.
   readonly property string barText: {
     if (!statsAvailable || !showLabel) return cpuGlyph
     var cpu = percentText(cpuPercent)
+    if (root.vertical) {
+      var lines = [cpuGlyph, cpu]
+      if (showRam) lines.push(percentText(ramPercent))
+      return lines.join("\n")
+    }
     if (!showRam) return cpuGlyph + " " + cpu
     return cpuGlyph + " " + cpu + " " + ramGlyph + " " + percentText(ramPercent)
   }
@@ -166,7 +177,9 @@ BarWidget {
     if ("hostWidget" in target) target.hostWidget = root
   }
 
-  implicitWidth: button.implicitWidth
+  // The host forces a vertical widget to barSize width; keep the implicit
+  // width matching it so a standalone preview (and the drag ghost) agrees.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
   implicitHeight: button.implicitHeight
 
   onBarChanged: injectPanel()
@@ -241,7 +254,10 @@ BarWidget {
     text: root.barText
     labelVisible: true
     hasVisualContent: true
-    horizontalMargin: 7
+    // The stacked vertical readout uses the smaller caption face so "100%"
+    // stays inside the 28 px bar; the horizontal row keeps the body size.
+    fontSize: root.vertical ? Style.font.caption : Style.font.body
+    horizontalMargin: root.vertical ? 2 : 7
     active: root.hot
     tooltipText: root.tooltipText
 

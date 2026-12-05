@@ -18,6 +18,17 @@ omarchy plugin enable yassine.sysmon --section right
 
 The plugin only reads `/proc` and runs `ps`; it has no other dependencies.
 
+## Requirements
+
+- Omarchy 4.5 or newer (the Qt 6.12 shell with `PluginBarApi` and vertical bars).
+- A Nerd Font for the CPU and memory glyphs, which Omarchy already provides.
+
+## Remove
+
+```bash
+omarchy plugin remove yassine.sysmon
+```
+
 ## Bar
 
 | Interaction | Action |
@@ -29,6 +40,10 @@ The plugin only reads `/proc` and runs `ps`; it has no other dependencies.
 
 The label shows the CPU percentage and, unless turned off, memory as well.
 Readings turn the theme's urgent color at the warning threshold.
+
+On a vertical bar (left or right edge), the 28 px width cannot hold the
+horizontal icon-and-label row, so the glyph, CPU percentage, and memory
+percentage stack on separate lines. The tooltip and popup are unchanged.
 
 ## Popup
 

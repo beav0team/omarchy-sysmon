@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "yassine.sysmon",
   "name": "System monitor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Yassine",
   "license": "MIT",
   "description": "Live CPU and memory readout for the Omarchy bar, with a popup for per-core load, swap and the busiest processes.",
